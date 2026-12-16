@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import PanelLayout from "../../components/PanelLayout";
 import EstadoCarga from "../../components/EstadoCarga";
 import { ESTADOS_PEDIDO } from "../../constants/pedidos";
-import { ROLES } from "../../constants/roles";
+import { ROLES_PANEL } from "../../constants/roles";
 import { useApi } from "../../hooks/useApi";
 import { useUsuarioActual } from "../../hooks/useUsuarioActual";
 import { cambiarEstadoPedido, listarPedidos } from "../../services/boletaService";
@@ -55,8 +55,8 @@ function Pedidos() {
   const { datos, cargando, error } = useApi(listarPedidos, []);
   const { usuario } = useUsuarioActual();
 
-  // El Vendedor solo puede ver las órdenes; el Administrador además cambia su estado
-  const puedeCambiarEstado = usuario?.tipoUsuario === ROLES.ADMINISTRADOR;
+  // Administrador y Vendedor pueden cambiar el estado de las órdenes
+  const puedeCambiarEstado = ROLES_PANEL.includes(usuario?.tipoUsuario);
   const pedidos = datos ?? [];
 
   return (

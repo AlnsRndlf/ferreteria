@@ -3,6 +3,7 @@ import { Alert, Button, Col, Container, Form, Row } from "react-bootstrap";
 import CampoFormulario from "../components/CampoFormulario";
 import { guardarDatos, leerDatos } from "../utils/persistencia";
 import { validarContacto } from "../utils/validaciones";
+import MapaCobertura from "../components/MapaCobertura";
 
 const inicial = { nombre: "", correo: "", comentario: "" };
 
@@ -89,6 +90,13 @@ function Blog() {
           </aside>
         </Col>
       </Row>
+
+       <section aria-labelledby="titulo-mapa" className="mb-5">
+        <h2 id="titulo-mapa" className="h4 mb-2">
+          Ubicación y zona de cobertura de despacho
+        </h2>
+        <MapaCobertura />
+      </section> 
 
       <section aria-labelledby="titulo-contacto">
         <h2 id="titulo-contacto" className="text-center h4 mb-3">Contáctanos</h2>

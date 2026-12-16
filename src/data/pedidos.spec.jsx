@@ -1,4 +1,3 @@
-import { vi } from "vitest";
 import {
   obtenerPedidos, obtenerPedidoPorNumero, obtenerPedidosPorCorreo,
   crearPedido, registrarPedido, actualizarPedido,

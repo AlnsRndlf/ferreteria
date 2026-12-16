@@ -19,7 +19,8 @@ export default defineConfig([
         describe: 'readonly',
         it: 'readonly',
         expect: 'readonly',
-        test: 'readonly'
+        test: 'readonly',
+        beforeEach: 'readonly',
       },
       parserOptions: { ecmaFeatures: { jsx: true } },
     },

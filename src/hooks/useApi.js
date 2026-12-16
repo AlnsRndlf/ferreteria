@@ -8,9 +8,18 @@ export function useApi(funcion, dependencias = []) {
 
   useEffect(() => {
     let activo = true;
-    setEstado((anterior) => ({ ...anterior, cargando: true, error: "" }));
 
-    funcion()
+    Promise.resolve()
+      .then(() => {
+        if (activo) {
+          setEstado((anterior) =>
+            anterior.cargando && !anterior.error
+              ? anterior
+              : { ...anterior, cargando: true, error: "" }
+          );
+        }
+        return funcion();
+      })
       .then((datos) => {
         if (activo) setEstado({ datos, cargando: false, error: "" });
       })

@@ -2,6 +2,8 @@ import { Route, Routes } from "react-router-dom";
 import LayoutPublico from "./components/layout/LayoutPublico";
 import RutaProtegida from "./components/RutaProtegida";
 import { ROLES_PANEL, ROLES_SOLO_ADMIN, ROLES_TODOS } from "./constants/roles";
+import MisCompras from "./pages/MisCompras";
+import MiBoleta from "./pages/MiBoleta";
 
 // ---- Tienda (pública) ----
 import Inicio from "./pages/Inicio";
@@ -49,6 +51,8 @@ function App() {
         <Route path="/ofertas" element={<Protegida roles={ROLES_TODOS}><Ofertas /></Protegida>} />
         <Route path="/blog" element={<Protegida roles={ROLES_TODOS}><Blog /></Protegida>} />
         <Route path="/carrito" element={<Protegida roles={ROLES_TODOS}><Carrito /></Protegida>} />
+        <Route path="/mis-compras" element={<Protegida roles={ROLES_TODOS}><MisCompras /></Protegida>} />
+        <Route path="/mis-compras/:numero" element={<Protegida roles={ROLES_TODOS}><MiBoleta /></Protegida>} />
         <Route path="/inicio-sesion" element={<InicioSesion />} />
         <Route path="/registro" element={<Registro />} />
       </Route>

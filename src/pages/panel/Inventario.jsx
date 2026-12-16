@@ -2,7 +2,7 @@ import { useState } from "react";
 import PanelLayout from "../../components/PanelLayout";
 import BadgeStock from "../../components/BadgeStock";
 import EstadoCarga from "../../components/EstadoCarga";
-import { ROLES } from "../../constants/roles";
+import { ROLES_PANEL } from "../../constants/roles";
 import { useApi } from "../../hooks/useApi";
 import { useUsuarioActual } from "../../hooks/useUsuarioActual";
 import { actualizarStock, listarProductos } from "../../services/productoService";
@@ -68,8 +68,8 @@ function Inventario() {
   const { datos, cargando, error } = useApi(listarProductos, []);
   const { usuario } = useUsuarioActual();
 
-  // El Vendedor solo puede ver el inventario; únicamente el Administrador lo modifica
-  const puedeEditar = usuario?.tipoUsuario === ROLES.ADMINISTRADOR;
+  // Administrador y Vendedor pueden actualizar el inventario
+  const puedeEditar = ROLES_PANEL.includes(usuario?.tipoUsuario);
   const productos = datos ?? [];
 
   return (

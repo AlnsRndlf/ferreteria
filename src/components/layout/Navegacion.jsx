@@ -61,6 +61,9 @@ function Navegacion() {
 
             <Nav.Link as={NavLink} to="/ofertas">Ofertas</Nav.Link>
             <Nav.Link as={NavLink} to="/blog">Blog y Nosotros</Nav.Link>
+            {usuario && (
+              <Nav.Link as={NavLink} to="/mis-compras">Mis compras</Nav.Link>
+            )}
           </Nav>
 
           <Form className="d-flex me-lg-3 my-2 my-lg-0" onSubmit={buscar} role="search">

@@ -5,6 +5,7 @@ import { useCarrito } from "../context/CarritoContext";
 import { useUsuarioActual } from "../hooks/useUsuarioActual";
 import { crearPedido } from "../services/boletaService";
 import { formatearMonto } from "../utils/precio";
+import MapaCobertura from "../components/MapaCobertura";
 
 const TIPOS_ENTREGA = ["Retiro en tienda", "Despacho a domicilio"];
 
@@ -45,7 +46,17 @@ function Carrito() {
             {formatearMonto(pedidoConfirmado.total)} ({pedidoConfirmado.tipoEntrega}).
           </p>
         </Alert>
-        <Link to="/productos">Seguir comprando</Link>
+        <div className="d-flex flex-wrap gap-2">
+          <Button as={Link} to={`/mis-compras/${pedidoConfirmado.numero}`} variant="primary">
+            Ver boleta
+          </Button>
+          <Button as={Link} to="/mis-compras" variant="outline-primary">
+            Ir a mis compras
+          </Button>
+          <Button as={Link} to="/productos" variant="outline-secondary">
+            Seguir comprando
+          </Button>
+        </div>
       </Container>
     );
   }
@@ -122,6 +133,11 @@ function Carrito() {
             <section className="border rounded p-3" style={{ maxWidth: "28rem" }}>
               <h2 className="h5">Confirmar pedido</h2>
               <Form.Group className="mb-3" controlId="tipoEntrega">
+                {tipoEntrega === "Despacho a domicilio" && (
+                <div className="mb-3">
+                  <MapaCobertura altura="260px" />
+                </div>
+              )}
                 <Form.Label>Tipo de entrega</Form.Label>
                 <Form.Select value={tipoEntrega} onChange={(e) => setTipoEntrega(e.target.value)}>
                   {TIPOS_ENTREGA.map((tipo) => (
