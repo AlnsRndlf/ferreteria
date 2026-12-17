@@ -1284,4 +1284,4 @@ export function eliminarProducto(codigo) {
   productos.splice(indice, 1);
   guardarProductos();
   return true;
-}
+} 
